@@ -1,23 +1,27 @@
 use criterion::Criterion;
-use rand::rngs::StdRng;
 use rand::SeedableRng;
+use rand::rngs::StdRng;
 
-#[cfg(feature = "rust-cc")]
-mod rust_cc;
-#[cfg(feature = "gc")]
-mod gc;
-#[cfg(feature = "safe-gc")]
-mod safe_gc;
-#[cfg(feature = "zb-safe-gc")]
-mod zb_safe_gc;
-#[cfg(feature = "shredder")]
-mod shredder;
-#[cfg(feature = "broom")]
-mod broom;
-#[cfg(feature = "mgc")]
-mod mgc;
 #[cfg(feature = "bacon-rajan-cc")]
 mod bacon_rajan_cc;
+#[cfg(feature = "broom")]
+mod broom;
+#[cfg(feature = "dumpster")]
+mod dumpster_sync;
+#[cfg(feature = "dumpster")]
+mod dumpster_unsync;
+#[cfg(feature = "gc")]
+mod gc;
+#[cfg(feature = "mgc")]
+mod mgc;
+#[cfg(feature = "rust-cc")]
+mod rust_cc;
+#[cfg(feature = "safe-gc")]
+mod safe_gc;
+#[cfg(feature = "shredder")]
+mod shredder;
+#[cfg(feature = "zb-safe-gc")]
+mod zb_safe_gc;
 
 pub fn stress_test(c: &mut Criterion) {
     let group = &mut c.benchmark_group("stress test");
@@ -37,6 +41,10 @@ pub fn stress_test(c: &mut Criterion) {
     broom::benchmark_stress_test(group, &mut create_rng());
     #[cfg(feature = "mgc")]
     mgc::benchmark_stress_test(group, &mut create_rng());
+    #[cfg(feature = "dumpster")]
+    dumpster_sync::benchmark_stress_test(group, &mut create_rng());
+    #[cfg(feature = "dumpster")]
+    dumpster_unsync::benchmark_stress_test(group, &mut create_rng());
 }
 
 fn create_rng() -> StdRng {

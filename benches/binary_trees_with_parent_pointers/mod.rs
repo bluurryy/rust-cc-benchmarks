@@ -1,25 +1,29 @@
 use criterion::Criterion;
 
-#[cfg(feature = "rc")]
-mod rc;
 #[cfg(feature = "arc")]
 mod arc;
-#[cfg(feature = "rust-cc")]
-mod rust_cc;
-#[cfg(feature = "gc")]
-mod gc;
-#[cfg(feature = "safe-gc")]
-mod safe_gc;
-#[cfg(feature = "zb-safe-gc")]
-mod zb_safe_gc;
-#[cfg(feature = "shredder")]
-mod shredder;
-#[cfg(feature = "broom")]
-mod broom;
-#[cfg(feature = "mgc")]
-mod mgc;
 #[cfg(feature = "bacon-rajan-cc")]
 mod bacon_rajan_cc;
+#[cfg(feature = "broom")]
+mod broom;
+#[cfg(feature = "dumpster")]
+mod dumpster_sync;
+#[cfg(feature = "dumpster")]
+mod dumpster_unsync;
+#[cfg(feature = "gc")]
+mod gc;
+#[cfg(feature = "mgc")]
+mod mgc;
+#[cfg(feature = "rc")]
+mod rc;
+#[cfg(feature = "rust-cc")]
+mod rust_cc;
+#[cfg(feature = "safe-gc")]
+mod safe_gc;
+#[cfg(feature = "shredder")]
+mod shredder;
+#[cfg(feature = "zb-safe-gc")]
+mod zb_safe_gc;
 
 pub fn binary_trees_with_parent_pointers(c: &mut Criterion) {
     let group = &mut c.benchmark_group("binary trees with parent pointers");
@@ -43,4 +47,8 @@ pub fn binary_trees_with_parent_pointers(c: &mut Criterion) {
     broom::benchmark_count_binary_trees_with_parent(group);
     #[cfg(feature = "mgc")]
     mgc::benchmark_count_binary_trees_with_parent(group);
+    #[cfg(feature = "dumpster")]
+    dumpster_sync::benchmark_count_binary_trees_with_parent(group);
+    #[cfg(feature = "dumpster")]
+    dumpster_unsync::benchmark_count_binary_trees_with_parent(group);
 }

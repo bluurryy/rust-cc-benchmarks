@@ -31,11 +31,12 @@ shredder = { version = "0.2.0", optional = true }
 mgc = { git = "https://github.com/sunjay/mgc", optional = true }
 broom = { version = "0.3.2", optional = true }
 bacon_rajan_cc = { version = "0.4.0", optional = true }
+dumpster = { version = "1.2.0", optional = true }
 
 [features]
 default = [
     "stress-test", "binary-trees", "binary-trees-with-parent-pointers", "large-linked-list",
-    "rust-cc", "rc", "arc", "gc", "bacon-rajan-cc", "safe-gc", "broom",
+    "rust-cc", "rc", "arc", "gc", "bacon-rajan-cc", "safe-gc", "broom", "dumpster",
     "rust-cc-mark-alive", "rust-cc-finalization",
 ]
 
@@ -61,6 +62,7 @@ shredder = ["dep:shredder"]
 mgc = ["dep:mgc", "dep:parking_lot"]
 broom = ["dep:broom"]
 bacon-rajan-cc = ["dep:bacon_rajan_cc"]
+dumpster = ["dep:dumpster"]
 
 [[bench]]
 name = "bench"
