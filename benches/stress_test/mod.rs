@@ -9,7 +9,11 @@ mod broom;
 #[cfg(feature = "dumpster")]
 mod dumpster_sync;
 #[cfg(feature = "dumpster")]
+mod dumpster_sync_manual;
+#[cfg(feature = "dumpster")]
 mod dumpster_unsync;
+#[cfg(feature = "dumpster")]
+mod dumpster_unsync_manual;
 #[cfg(feature = "gc")]
 mod gc;
 #[cfg(feature = "mgc")]
@@ -44,7 +48,11 @@ pub fn stress_test(c: &mut Criterion) {
     #[cfg(feature = "dumpster")]
     dumpster_sync::benchmark_stress_test(group, &mut create_rng());
     #[cfg(feature = "dumpster")]
+    dumpster_sync_manual::benchmark_stress_test(group, &mut create_rng());
+    #[cfg(feature = "dumpster")]
     dumpster_unsync::benchmark_stress_test(group, &mut create_rng());
+    #[cfg(feature = "dumpster")]
+    dumpster_unsync_manual::benchmark_stress_test(group, &mut create_rng());
 }
 
 fn create_rng() -> StdRng {

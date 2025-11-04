@@ -10,6 +10,8 @@ use dumpster::{Trace, sync::*};
 // BENCHMARK 3: Same as benchmark 2, but with parent pointers. Added by rust-cc
 
 fn count_binary_trees_with_parent(max_size: usize) -> Vec<usize> {
+    dumpster::sync::set_collect_condition(dumpster::sync::default_collect_condition);
+
     let mut res = Vec::new();
     {
         let min_size = 4;

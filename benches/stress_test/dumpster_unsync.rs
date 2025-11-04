@@ -22,6 +22,8 @@ const EDGE_COUNT: usize = 1 << 15;
 const SHRINK_DIV: usize = 1 << 10;
 
 fn stress_test(rng: &mut StdRng) -> Vec<usize> {
+    dumpster::unsync::set_collect_condition(dumpster::unsync::default_collect_condition);
+
     let mut res = Vec::new();
     {
         let mut nodes = Vec::new();

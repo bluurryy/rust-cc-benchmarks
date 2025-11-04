@@ -9,6 +9,8 @@ use dumpster::{Trace, unsync::*};
 // BENCHMARK 2: It's binary-trees from the benchmarks game!
 
 fn count_binary_trees(max_size: usize) -> Vec<usize> {
+    dumpster::unsync::set_collect_condition(dumpster::unsync::default_collect_condition);
+
     let mut res = Vec::new();
     {
         let min_size = 4;

@@ -6,6 +6,8 @@ use criterion::measurement::Measurement;
 use dumpster::{Trace, sync::*};
 
 fn large_linked_list(size: usize) -> Vec<usize> {
+    dumpster::sync::set_collect_condition(dumpster::sync::default_collect_condition);
+
     let mut res = Vec::new();
     for _ in 0..30 {
         let mut list = List::new();

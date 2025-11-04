@@ -9,7 +9,11 @@ mod broom;
 #[cfg(feature = "dumpster")]
 mod dumpster_sync;
 #[cfg(feature = "dumpster")]
+mod dumpster_sync_manual;
+#[cfg(feature = "dumpster")]
 mod dumpster_unsync;
+#[cfg(feature = "dumpster")]
+mod dumpster_unsync_manual;
 #[cfg(feature = "gc")]
 mod gc;
 #[cfg(feature = "mgc")]
@@ -50,5 +54,9 @@ pub fn large_linked_list(c: &mut Criterion) {
     #[cfg(feature = "dumpster")]
     dumpster_sync::benchmark_large_linked_list(group);
     #[cfg(feature = "dumpster")]
+    dumpster_sync_manual::benchmark_large_linked_list(group);
+    #[cfg(feature = "dumpster")]
     dumpster_unsync::benchmark_large_linked_list(group);
+    #[cfg(feature = "dumpster")]
+    dumpster_unsync_manual::benchmark_large_linked_list(group);
 }
